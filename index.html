@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>銀河大夜班</title>
+<meta name="claude:search" content="用方向鍵走路、輸入中文指令的像素冒險遊戲，共四幕二十三景，電腦和手機都能玩。玩家是太空站超商的大夜班店員，一路從太空站、退貨星、夜市小行星追到母艦，靠店規把包裹追回來。16 色 EGA 復古畫面，類似 1980 年代的文字指令冒險遊戲，附試玩紀錄。">
+<meta name="description" content="方向鍵走路、輸入中文指令的像素冒險遊戲。你是太空站超商的大夜班店員，凌晨三點十七分，離下班還有兩小時四十三分鐘。">
+<meta property="og:title" content="銀河大夜班">
+<meta property="og:description" content="方向鍵走路、輸入中文指令的像素冒險遊戲。你是太空站超商的大夜班店員，凌晨三點十七分，離下班還有兩小時四十三分鐘。">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>銀河大夜班</h1><p id="actname">第一幕　大夜班</p></header>
+<main id="stage">
+  <div id="screen">
+    <div id="bar"><span id="score">得分 0</span><span id="state" role="status"></span></div>
+    <div id="view">
+      <canvas id="scene" width="160" height="168" role="img" aria-label="停電的太空站超商，中間是櫃台，右後方是自動門"></canvas>
+      <div id="msgbox" hidden><div id="msg" role="alert"></div><small id="more">Enter 繼續</small></div>
+      <div id="dialog" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dlgtitle" hidden></div>
+    </div>
+    <div id="line"><label><span aria-hidden="true">＞</span><input id="cmd" type="text" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="輸入中文指令" maxlength="60"></label><button id="send" type="button" hidden>送出</button><p id="tip" role="status" hidden></p></div>
+  </div>
+  <div id="touch" hidden>
+    <div id="chips"><button type="button" data-cmd="看四周">看四周</button><button type="button" data-cmd="物品">物品</button><button type="button" data-cmd="提示">提示</button><button type="button" id="t-prev">上一句</button></div>
+    <div id="pad" role="group" aria-label="方向鍵"><button type="button" data-dir="up" aria-label="往上走">▲</button><button type="button" data-dir="left" aria-label="往左走">◀</button><button type="button" data-dir="right" aria-label="往右走">▶</button><button type="button" data-dir="down" aria-label="往下走">▼</button></div>
+  </div>
+</main>
+<nav>
+  <button id="b-help">操作說明</button><button id="b-prev">上一句指令</button><button id="b-wrong">上一句理解錯了</button><button id="b-early">上一句還沒打完就送出</button><button id="b-log">試玩紀錄</button><button id="b-reports">職災通報單</button><button id="b-sound">聲音：開</button><button id="b-touch" hidden>顯示方向鍵</button>
+</nav>
+<script src="js/lexicon.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/acts.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art-rooms.js"></script>
+<script src="js/art-acts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
